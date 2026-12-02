@@ -1,16 +1,16 @@
 #include <stdio.h>
 #define MEMORY_SIZE 65536
-#define DATA_SIZE 256 * 1024
+#define DATA_SIZE (256 * 1024)
 #define CPU_MODEL_SIZE 64
 #define BUF_SIZE 32
 #define CIPHER_BUF_SIZE 32
 
-int get_char_to_int(void);
+int get_char_to_int();
 void print_num(long long n);
 int get_cpu_model(char *cpu_model);
 int my_print(char *s);
-int ull_to_str(char *buff, unsigned long long n);
-int cipher(char *cpu_model, char *sum_s, char *cipher);
+int ull_to_str(char *buf, unsigned long long sum);
+int cipher(char *cpu_model, char *sum_s, char *buf);
 long long sum_loop(char *memory, char *data, int n);
 void example();
 
@@ -80,7 +80,7 @@ long long sum_loop(char *memory, char *data, int n)
     return sum;
 }
 
-int get_char_to_int(void)
+int get_char_to_int()
 {
     int ch, number, sign;
 
